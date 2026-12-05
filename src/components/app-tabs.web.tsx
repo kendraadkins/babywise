@@ -6,10 +6,11 @@ import {
   TabTriggerSlotProps,
   TabListProps,
 } from 'expo-router/ui';
+import { Image } from 'expo-image';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { AppConfig } from '@/constants/app-config';
-import { MaxContentWidth, Spacing } from '@/constants/theme';
+import { CardShadow, MaxContentWidth, Palette, Radius, Spacing } from '@/constants/theme';
 
 import { ThemedText } from './themed-text';
 import { ThemedView } from './themed-view';
@@ -44,13 +45,13 @@ export function TabButton({
       accessibilityRole="tab"
       accessibilityState={accessibilityState}
       style={({ pressed }) => pressed && styles.pressed}>
-      <ThemedView
-        type={isFocused ? 'backgroundSelected' : 'backgroundElement'}
-        style={styles.tabButtonView}>
-        <ThemedText type="small" themeColor={isFocused ? 'text' : 'textSecondary'}>
+      <View style={[styles.tabButtonView, isFocused && styles.tabButtonFocused]}>
+        <ThemedText
+          type="smallBold"
+          style={{ color: isFocused ? Palette.white : Palette.mauve }}>
           {children}
         </ThemedText>
-      </ThemedView>
+      </View>
     </Pressable>
   );
 }
@@ -59,9 +60,12 @@ export function CustomTabList(props: TabListProps) {
   return (
     <View {...props} style={styles.tabListContainer}>
       <ThemedView type="backgroundElement" style={styles.innerContainer}>
-        <ThemedText type="smallBold" style={styles.brandText}>
-          {AppConfig.name}
-        </ThemedText>
+        <View style={styles.brand}>
+          <Image source={require('@/assets/images/favicon.png')} style={styles.logo} />
+          <ThemedText type="heading" style={{ color: Palette.roseDark }}>
+            {AppConfig.name}
+          </ThemedText>
+        </View>
 
         {props.children}
       </ThemedView>
@@ -80,22 +84,36 @@ const styles = StyleSheet.create({
   innerContainer: {
     paddingVertical: Spacing.two,
     paddingHorizontal: Spacing.five,
-    borderRadius: Spacing.five,
+    borderRadius: Radius.pill,
+    borderWidth: 1,
+    borderColor: Palette.line,
+    ...CardShadow,
     flexDirection: 'row',
     alignItems: 'center',
     flexGrow: 1,
     gap: Spacing.two,
     maxWidth: MaxContentWidth,
   },
-  brandText: {
+  brand: {
     marginRight: 'auto',
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Spacing.two,
+  },
+  logo: {
+    width: 28,
+    height: 28,
+    borderRadius: 8,
   },
   pressed: {
     opacity: 0.7,
   },
   tabButtonView: {
-    paddingVertical: Spacing.one,
+    paddingVertical: Spacing.one + 2,
     paddingHorizontal: Spacing.three,
-    borderRadius: Spacing.three,
+    borderRadius: Radius.pill,
+  },
+  tabButtonFocused: {
+    backgroundColor: Palette.rose,
   },
 });

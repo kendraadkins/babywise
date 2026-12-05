@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!--
+    Babywise mascot: an original, chubby little bird carrying a baby bundle.
+    Drawn from scratch for this app. Edit colors here, then run
+    `node scripts/make-images.js` to regenerate the icon, splash, and header PNGs.
+  -->
+  <defs>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#FCE8EF"/>
+    </linearGradient>
+    <linearGradient id="blanket" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F9C8DA"/>
+      <stop offset="1" stop-color="#F2A7C3"/>
+    </linearGradient>
+  </defs>
+
+  <!-- shift everything so the drawing sits in the middle of the square -->
+  <g transform="translate(-9 31)">
+
+  <!-- back wing -->
+  <path d="M215 175 C 185 95, 230 50, 285 60 C 270 95, 262 130, 258 170 Z"
+        fill="#EADFF7" stroke="#B9A3D9" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- tail feathers -->
+  <path d="M120 215 C 85 200, 70 225, 78 240 C 62 250, 70 278, 95 270 C 92 290, 120 296, 135 270 Z"
+        fill="#FFFFFF" stroke="#D9A7BC" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- string from beak down to the bundle -->
+  <path d="M404 205 C 400 240, 392 262, 380 280" fill="none" stroke="#E58AAE" stroke-width="6" stroke-linecap="round"/>
+  <path d="M404 205 C 412 240, 414 262, 410 282" fill="none" stroke="#E58AAE" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- body + head (one soft shape) -->
+  <path d="M130 245
+           C 120 180, 180 150, 240 160
+           C 255 120, 290 95, 330 100
+           C 375 105, 395 145, 385 180
+           C 380 205, 360 215, 345 222
+           C 345 290, 290 320, 225 315
+           C 170 312, 135 285, 130 245 Z"
+        fill="url(#body)" stroke="#D9A7BC" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- tiny head tuft -->
+  <path d="M318 102 C 312 82, 326 72, 338 80 C 332 86, 332 94, 334 101"
+        fill="none" stroke="#D9A7BC" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- front wing -->
+  <path d="M185 215 C 150 150, 175 95, 225 82 C 240 120, 255 160, 262 215
+           C 250 230, 205 235, 185 215 Z"
+        fill="#FFFFFF" stroke="#D9A7BC" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M205 120 C 215 150, 228 180, 236 210" fill="none" stroke="#F1CFDC" stroke-width="5" stroke-linecap="round"/>
+  <path d="M190 160 C 202 182, 212 200, 216 218" fill="none" stroke="#F1CFDC" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- beak -->
+  <path d="M368 150 C 395 152, 420 168, 432 196 C 412 196, 385 190, 362 180 Z"
+        fill="#FFC79E" stroke="#E9976A" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- happy closed eye -->
+  <path d="M322 140 C 330 128, 346 128, 352 140" fill="none" stroke="#5A3E4B" stroke-width="7" stroke-linecap="round"/>
+  <!-- cheek -->
+  <ellipse cx="350" cy="172" rx="16" ry="10" fill="#F7A8C4" opacity="0.8"/>
+
+  <!-- bundle -->
+  <path d="M345 300 C 340 270, 370 262, 395 268 C 425 262, 455 275, 450 310
+           C 448 360, 420 392, 395 392 C 368 392, 345 360, 345 300 Z"
+        fill="url(#blanket)" stroke="#D97FA4" stroke-width="5" stroke-linejoin="round"/>
+  <!-- baby face peeking out -->
+  <circle cx="397" cy="310" r="30" fill="#FFE3D1" stroke="#E9B596" stroke-width="4"/>
+  <path d="M383 307 C 386 302, 391 302, 393 307" fill="none" stroke="#5A3E4B" stroke-width="4" stroke-linecap="round"/>
+  <path d="M401 307 C 404 302, 409 302, 411 307" fill="none" stroke="#5A3E4B" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="381" cy="320" r="5" fill="#F7A8C4"/>
+  <circle cx="413" cy="320" r="5" fill="#F7A8C4"/>
+  <path d="M392 324 C 395 328, 399 328, 402 324" fill="none" stroke="#C97C7C" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- hair curl -->
+  <path d="M396 281 C 388 276, 392 266, 400 270" fill="none" stroke="#C99A7C" stroke-width="4" stroke-linecap="round"/>
+  <!-- blanket fold across the bottom of the face -->
+  <path d="M352 330 C 375 350, 420 350, 444 328 C 446 360, 420 390, 395 390 C 370 390, 350 362, 352 330 Z"
+        fill="#F2A7C3" stroke="#D97FA4" stroke-width="5" stroke-linejoin="round"/>
+  <!-- little heart on the blanket -->
+  <path d="M397 372 C 389 364, 386 356, 392 353 C 395 351, 397 354, 397 356 C 397 354, 399 351, 402 353 C 408 356, 405 364, 397 372 Z" fill="#FFFFFF"/>
+  <!-- knot -->
+  <circle cx="404" cy="203" r="9" fill="#F2A7C3" stroke="#D97FA4" stroke-width="4"/>
+
+  <!-- sparkles -->
+  <path d="M110 120 l6 14 l14 6 l-14 6 l-6 14 l-6 -14 l-14 -6 l14 -6 Z" fill="#FFD98A"/>
+  <path d="M450 110 l4 9 l9 4 l-9 4 l-4 9 l-4 -9 l-9 -4 l9 -4 Z" fill="#C9B6EC"/>
+  <path d="M95 360 l4 9 l9 4 l-9 4 l-4 9 l-4 -9 l-9 -4 l9 -4 Z" fill="#F7A8C4"/>
+  </g>
+</svg>

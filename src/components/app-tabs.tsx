@@ -1,21 +1,19 @@
 import { NativeTabs } from 'expo-router/native-tabs';
-import { useColorScheme } from 'react-native';
 
-import { Colors } from '@/constants/theme';
+import { Palette } from '@/constants/theme';
 
 export default function AppTabs() {
-  const scheme = useColorScheme();
-  const colors = Colors[scheme === 'dark' ? 'dark' : 'light'];
-
   return (
     <NativeTabs
-      backgroundColor={colors.background}
-      indicatorColor={colors.backgroundElement}
-      labelStyle={{ selected: { color: colors.text } }}>
+      backgroundColor={Palette.white}
+      tintColor={Palette.rose}
+      iconColor={{ default: Palette.mauve, selected: Palette.rose }}
+      indicatorColor={Palette.pink}
+      labelStyle={{ default: { color: Palette.mauve }, selected: { color: Palette.roseDark } }}>
       <NativeTabs.Trigger name="index">
         <NativeTabs.Trigger.Label>Checklist</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon
-          src={require('@/assets/images/tabIcons/home.png')}
+          src={require('@/assets/images/tabIcons/checklist.png')}
           renderingMode="template"
         />
       </NativeTabs.Trigger>
@@ -23,7 +21,7 @@ export default function AppTabs() {
       <NativeTabs.Trigger name="budget">
         <NativeTabs.Trigger.Label>Budget</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon
-          src={require('@/assets/images/tabIcons/explore.png')}
+          src={require('@/assets/images/tabIcons/budget.png')}
           renderingMode="template"
         />
       </NativeTabs.Trigger>
